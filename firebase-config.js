@@ -1,10 +1,10 @@
-// Paste the Firebase web-app configuration from Firebase Console here.
-// These are public client configuration values, NOT passwords or service-account keys.
+
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyDQH1SVGfVey_MT364W2j0ttMi-Tgvv4SQ",
+  authDomain: "jorom-books.firebaseapp.com",
+  projectId: "jorom-books",
+  storageBucket: "jorom-books.firebasestorage.app",
+  messagingSenderId: "324577282551",
+  appId: "1:324577282551:web:d982ed10d141c3f71f46f2"
 };
+
