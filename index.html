@@ -1,394 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#164b3f">
-  <meta name="description" content="Read The Diary of an Awkward Kid by Jorom Ongaga online.">
-  <title>The Diary of an Awkward Kid | Jorom Ongaga</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorom Books | The Diary of an Awkward Kid</title>
 
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f4f7f4;
-      color: #202b27;
-      font: 16px/1.6 Arial, sans-serif;
-    }
-    header {
-      background: #164b3f;
-      color: white;
-      padding: 18px;
-      text-align: center;
-      font-weight: bold;
-    }
-    main { max-width: 950px; margin: auto; padding: 18px; }
-    .card {
-      background: white;
-      padding: 22px;
-      margin: 18px 0;
-      border-radius: 17px;
-      box-shadow: 0 4px 18px #0000000c;
-    }
-    .hero {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-    .cover {
-      width: 100%;
-      border-radius: 10px;
-    }
-    h1 { color: #164b3f; line-height: 1.15; }
-    h2 { color: #164b3f; }
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 17px;
-      margin: 5px 5px 5px 0;
-      background: #164b3f;
-      color: white;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button.secondary { background: #dff3e8; color: #164b3f; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    input {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin: 7px 0 15px;
-      border: 1px solid #ccd8d0;
-      border-radius: 9px;
-      font-size: 16px;
-    }
-    label { font-weight: bold; }
-    .muted { color: #64736c; }
-    .status {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 9px;
-      background: #f5f5f5;
-      overflow-wrap: anywhere;
-    }
-    .success { background: #e5f6e9; color: #145b35; }
-    .warning { background: #fff5e7; color: #85451c; }
-    .pages {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 9px;
-    }
-    .page-item {
-      border: 1px solid #dce7df;
-      border-radius: 10px;
-      padding: 9px;
-      text-align: center;
-    }
-    .page-item button { width: 100%; padding: 8px 3px; font-size: 13px; }
-    .reader { display: none; }
-    .reader img {
-      display: block;
-      width: 100%;
-      max-width: 650px;
-      margin: 15px auto;
-      border: 1px solid #ddd;
-    }
-    .reader-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .lock {
-      background: #edf5ff;
-      padding: 17px;
-      border-radius: 12px;
-      margin-top: 15px;
-    }
-    footer { text-align: center; padding: 25px; color: #718078; }
-    @media(max-width: 600px) {
-      main { padding: 10px; }
-      .hero { grid-template-columns: 105px 1fr; gap: 13px; }
-      .card { padding: 15px; }
-      .pages { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 25px; }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2f6f3;
+  color:#17251d;
+}
+header{
+  background:#126b43;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+header h1{margin:0}
+.container{
+  max-width:850px;
+  margin:auto;
+  padding:18px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin:15px 0;
+  border-radius:12px;
+  box-shadow:0 2px 8px #0001;
+}
+.cover{
+  width:190px;
+  max-width:80%;
+  display:block;
+  margin:15px auto;
+  border-radius:8px;
+}
+button{
+  border:0;
+  padding:13px 18px;
+  border-radius:7px;
+  background:#126b43;
+  color:white;
+  font-size:16px;
+  margin:5px 3px;
+  cursor:pointer;
+}
+button.secondary{background:#245d9b}
+button:disabled{background:#999}
+input{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #bbb;
+  border-radius:7px;
+  font-size:16px;
+}
+#reader{display:none;text-align:center}
+#pageImage{
+  width:100%;
+  max-width:650px;
+  height:auto;
+  border:1px solid #ddd;
+  background:white;
+}
+#status{
+  padding:12px;
+  background:#e8f4ec;
+  border-radius:7px;
+  margin:10px 0;
+  color:#145b37;
+}
+.small{font-size:13px;color:#666}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#666;
+}
+</style>
 </head>
 
 <body>
-<header>📘 THE AWKWARD KID LIBRARY</header>
 
-<main>
-  <section class="card hero">
-    <img class="cover" src="cover.jpg" alt="The Diary of an Awkward Kid cover">
-    <div>
-      <p><b>A funny school diary full of surprises!</b></p>
-      <h1>The Diary of an Awkward Kid</h1>
-      <p class="muted">A story about school life, friendship, unexpected plans and learning to be yourself.</p>
-      <p><b>Written by Jorom Ongaga</b></p>
-      <button id="startReading">Start reading free</button>
-      <button class="secondary" id="goAccount">Reader account</button>
-    </div>
-  </section>
+<header>
+  <h1>JOROM BOOKS</h1>
+  <p>Read • Learn • Enjoy</p>
+</header>
 
-  <section class="card">
-    <h2>Read the book online</h2>
-    <p>Read the first 10 pages free. The remaining pages are offered for a one-time payment of <b>KSh 100</b>.</p>
-    <p class="muted">132 pages · 10 free preview pages</p>
-    <div class="pages" id="pageGrid"></div>
+<div class="container">
 
-    <div class="lock">
-      <h3>🔒 Unlock the full book — KSh 100</h3>
-      <p>Sign in to your reader account. Full-book access will be enabled after secure payment verification is connected.</p>
-      <p class="muted">Planned payment methods: Mastercard, M-Pesa and Airtel Money.</p>
-      <button id="goAccount2">Create account / Sign in</button>
-    </div>
-  </section>
+<section class="card" id="home">
+  <h2>The Diary of an Awkward Kid</h2>
+  <p><strong>Author:</strong> Jorom Ongaga</p>
 
-  <section class="card reader" id="reader">
-    <div class="reader-controls">
-      <h2 id="readerTitle">Reading page 1</h2>
-      <button class="secondary" id="closeReader">Close reader</button>
-    </div>
-    <img id="pageImage" alt="Book page">
-    <div class="reader-controls">
-      <button class="secondary" id="previousPage">← Previous</button>
-      <span id="pageCount" class="muted"></span>
-      <button id="nextPage">Next →</button>
-    </div>
-    <p id="imageError" class="status warning" hidden>Page image could not be found. Please check that the page image is uploaded to the repository.</p>
-  </section>
+  <img src="cover.jpg" class="cover"
+       alt="The Diary of an Awkward Kid book cover"
+       onerror="this.style.display='none'">
 
-  <section class="card" id="account">
-    <h2>Reader account</h2>
-    <p class="muted">Create an account with your email address, or sign in to your existing account.</p>
+  <p>Enjoy the first 10 pages of this book free.</p>
+  <button id="startButton">START READING FREE</button>
+</section>
 
-    <label for="readerName">Your name</label>
-    <input id="readerName" type="text" placeholder="Full name" autocomplete="name">
+<section class="card" id="account">
+  <h2>Reader Account</h2>
+  <p>Create an account or sign in to continue reading.</p>
 
-    <label for="readerEmail">Email address</label>
-    <input id="readerEmail" type="email" placeholder="you@example.com" autocomplete="email">
+  <div id="status">Checking account status...</div>
 
-    <label for="readerPassword">Password (at least 8 characters)</label>
-    <input id="readerPassword" type="password" placeholder="Create password" autocomplete="current-password">
+  <input id="email" type="email"
+         placeholder="Enter your email address">
 
-    <button id="createAccount">Create account</button>
-    <button class="secondary" id="signIn">Sign in</button>
-    <button class="secondary" id="signOut">Sign out</button>
+  <input id="password" type="password"
+         placeholder="Enter your password">
 
-    <div id="accountStatus" class="status" role="status" aria-live="polite"></div>
+  <button id="createButton">Create Account</button>
+  <button id="loginButton" class="secondary">Sign In</button>
+  <button id="logoutButton" style="display:none">Sign Out</button>
 
-    <div class="lock">
-      <h3>Unlock the full book — KSh 100</h3>
-      <p id="accessStatus">Sign in to check your reading access.</p>
-      <button id="payButton" disabled>Payment not connected yet</button>
-      <p class="muted">No payment will be collected until a secure merchant payment service is connected.</p>
-    </div>
-  </section>
+  <p class="small">
+    Use the same email and password whenever you return to Jorom Books.
+  </p>
+</section>
 
-  <section class="card">
-    <h2>About the author</h2>
-    <p><b>Jorom Ongaga</b> is the author of <i>The Diary of an Awkward Kid</i>.</p>
-  </section>
-</main>
+<section class="card" id="reader">
+  <h2>The Diary of an Awkward Kid</h2>
+  <p id="pageNumber">Page 1 of 10 free pages</p>
 
-<footer>© <span id="year"></span> Jorom Ongaga · The Diary of an Awkward Kid</footer>
+  <img id="pageImage" src="" alt="Book page">
+
+  <p id="imageMessage" class="small"></p>
+
+  <div>
+    <button id="previousButton" class="secondary">Previous</button>
+    <button id="nextButton">Next</button>
+  </div>
+
+  <button id="backButton" class="secondary">Back to Home</button>
+</section>
+
+<section class="card">
+  <h3>Continue the book</h3>
+  <p>Pages 1–10 are the free preview.</p>
+  <p>The remaining pages are planned for a one-time payment of KSh 100.</p>
+  <p class="small">
+    Online payment and access to the remaining pages are not yet connected.
+  </p>
+</section>
+
+</div>
+
+<footer>
+  <p>© Jorom Books</p>
+  <p>The Diary of an Awkward Kid — Jorom Ongaga</p>
+</footer>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-  import {
-    getAuth,
-    setPersistence,
-    browserLocalPersistence,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    updateProfile,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-  import {
-    getFirestore,
-    doc,
-    getDoc
-  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-  import { firebaseConfig } from "./firebase-config.js";
+import { firebaseConfig }
+from "./firebase-config.js";
 
-  const TOTAL_PAGES = 132;
-  const FREE_PAGES = 10;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-  const $ = id => document.getElementById(id);
+const statusBox = document.getElementById("status");
+const reader = document.getElementById("reader");
+const account = document.getElementById("account");
+const home = document.getElementById("home");
 
-  let currentPage = 1;
-  let currentUser = null;
-  let hasPaidAccess = false;
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
 
-  $("year").textContent = new Date().getFullYear();
+const createButton = document.getElementById("createButton");
+const loginButton = document.getElementById("loginButton");
+const logoutButton = document.getElementById("logoutButton");
 
-  function showStatus(message, success = false) {
-    $("accountStatus").textContent = message;
-    $("accountStatus").className = success ? "status success" : "status";
+let currentUser = null;
+let currentPage = 1;
+let pendingReadPage = null;
+
+await setPersistence(auth, browserLocalPersistence);
+
+function showMessage(message){
+  statusBox.textContent = message;
+}
+
+function openReader(page){
+  if(!currentUser){
+    pendingReadPage = page;
+    reader.style.display = "none";
+    account.scrollIntoView({behavior:"smooth"});
+    showMessage("Please sign in. Your reading page will open automatically after sign-in.");
+    return;
   }
 
-  function openReader(page) {
-    if (page > FREE_PAGES && !hasPaidAccess) {
-      showStatus("Pages 11–132 are locked. Full-book payment is not connected yet.");
-      $("account").scrollIntoView({ behavior: "smooth" });
-      return;
+  currentPage = Math.max(1, Math.min(10, page));
+
+  home.style.display = "none";
+  account.style.display = "none";
+  reader.style.display = "block";
+
+  displayPage();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function displayPage(){
+  const image = document.getElementById("pageImage");
+  const message = document.getElementById("imageMessage");
+
+  const fileName = "page-" +
+    String(currentPage).padStart(3,"0") + ".jpg";
+
+  image.style.display = "block";
+  message.textContent = "Loading page...";
+
+  image.src = fileName;
+
+  image.onerror = function(){
+    image.style.display = "none";
+    message.textContent =
+      "This page image is not available yet. Please check that " +
+      fileName + " exists in the repository.";
+  };
+
+  image.onload = function(){
+    message.textContent = "";
+  };
+
+  document.getElementById("pageNumber").textContent =
+    "Page " + currentPage + " of 10 free pages";
+
+  document.getElementById("previousButton").disabled =
+    currentPage === 1;
+
+  document.getElementById("nextButton").disabled =
+    currentPage === 10;
+}
+
+document.getElementById("startButton").addEventListener("click",()=>{
+  openReader(1);
+});
+
+document.getElementById("nextButton").addEventListener("click",()=>{
+  if(currentPage < 10) openReader(currentPage + 1);
+});
+
+document.getElementById("previousButton").addEventListener("click",()=>{
+  if(currentPage > 1) openReader(currentPage - 1);
+});
+
+document.getElementById("backButton").addEventListener("click",()=>{
+  reader.style.display = "none";
+  home.style.display = "block";
+  account.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+createButton.addEventListener("click",async()=>{
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!email || !password){
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  try{
+    await createUserWithEmailAndPassword(auth,email,password);
+    showMessage("Account created successfully. Opening your book...");
+  }catch(error){
+    showMessage("Account error: " + error.message);
+  }
+});
+
+loginButton.addEventListener("click",async()=>{
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!email || !password){
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    showMessage("Signed in successfully. Opening your book...");
+  }catch(error){
+    showMessage("Sign-in error: " + error.message);
+  }
+});
+
+logoutButton.addEventListener("click",async()=>{
+  try{
+    await signOut(auth);
+    pendingReadPage = null;
+    reader.style.display = "none";
+    home.style.display = "block";
+    account.style.display = "block";
+    showMessage("You have signed out.");
+  }catch(error){
+    showMessage("Sign-out error: " + error.message);
+  }
+});
+
+/* IMPORTANT:
+   If the reader requested a page before signing in,
+   automatically open that page when Firebase confirms sign-in.
+*/
+
+onAuthStateChanged(auth,(user)=>{
+  currentUser = user;
+
+  if(user){
+    showMessage("You are signed in as " + user.email);
+    createButton.style.display = "none";
+    loginButton.style.display = "none";
+    logoutButton.style.display = "inline-block";
+
+    if(pendingReadPage !== null){
+      const pageToOpen = pendingReadPage;
+      pendingReadPage = null;
+      openReader(pageToOpen);
     }
-
-    currentPage = page;
-
-    const filename = "page-" + String(page).padStart(3, "0") + ".jpg";
-    $("pageImage").src = filename;
-    $("pageImage").alt = "Page " + page + " of The Diary of an Awkward Kid";
-    $("readerTitle").textContent = "Reading page " + page;
-    $("pageCount").textContent = "Page " + page + " of " + TOTAL_PAGES;
-    $("previousPage").disabled = page === 1;
-    $("nextPage").textContent = page === TOTAL_PAGES ? "End of book" : "Next →";
-    $("imageError").hidden = true;
-    $("reader").style.display = "block";
-    $("reader").scrollIntoView({ behavior: "smooth" });
+  }else{
+    showMessage("Please create an account or sign in to read.");
+    createButton.style.display = "inline-block";
+    loginButton.style.display = "inline-block";
+    logoutButton.style.display = "none";
   }
+});
 
-  $("pageImage").addEventListener("error", () => {
-    $("imageError").hidden = false;
-  });
-
-  $("pageImage").addEventListener("load", () => {
-    $("imageError").hidden = true;
-  });
-
-  function movePage(amount) {
-    const next = currentPage + amount;
-    if (next >= 1 && next <= TOTAL_PAGES) openReader(next);
-  }
-
-  $("startReading").addEventListener("click", () => openReader(1));
-  $("previousPage").addEventListener("click", () => movePage(-1));
-  $("nextPage").addEventListener("click", () => movePage(1));
-  $("closeReader").addEventListener("click", () => {
-    $("reader").style.display = "none";
-  });
-
-  $("goAccount").addEventListener("click", () => {
-    $("account").scrollIntoView({ behavior: "smooth" });
-  });
-
-  $("goAccount2").addEventListener("click", () => {
-    $("account").scrollIntoView({ behavior: "smooth" });
-  });
-
-  for (let page = 1; page <= TOTAL_PAGES; page++) {
-    const item = document.createElement("div");
-    item.className = "page-item";
-
-    const label = document.createElement("b");
-    label.textContent = "Page " + page;
-
-    const button = document.createElement("button");
-    button.textContent = page <= FREE_PAGES ? "Read free" : "Locked";
-    button.className = page <= FREE_PAGES ? "secondary" : "";
-    button.addEventListener("click", () => openReader(page));
-
-    item.append(label, document.createElement("br"), button);
-    $("pageGrid").append(item);
-  }
-
-  function firebaseError(code) {
-    const messages = {
-      "auth/email-already-in-use": "This email already has an account. Please sign in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Use a password with at least 8 characters.",
-      "auth/invalid-credential": "Your email or password is incorrect.",
-      "auth/network-request-failed": "Network error. Check your internet connection."
-    };
-    return messages[code] || "Account error: " + code;
-  }
-
-  try {
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    await setPersistence(auth, browserLocalPersistence);
-
-    $("createAccount").addEventListener("click", async () => {
-      const name = $("readerName").value.trim();
-      const email = $("readerEmail").value.trim();
-      const password = $("readerPassword").value;
-
-      if (!name || !email || password.length < 8) {
-        showStatus("Enter your name, a valid email and a password of at least 8 characters.");
-        return;
-      }
-
-      try {
-        const credential = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(credential.user, { displayName: name });
-        showStatus("Your account has been created. You are now signed in.", true);
-      } catch (error) {
-        showStatus(firebaseError(error.code));
-      }
-    });
-
-    $("signIn").addEventListener("click", async () => {
-      try {
-        await signInWithEmailAndPassword(
-          auth,
-          $("readerEmail").value.trim(),
-          $("readerPassword").value
-        );
-        showStatus("You are signed in.", true);
-      } catch (error) {
-        showStatus(firebaseError(error.code));
-      }
-    });
-
-    $("signOut").addEventListener("click", async () => {
-      try {
-        await signOut(auth);
-        showStatus("You have signed out.", true);
-      } catch (error) {
-        showStatus(firebaseError(error.code));
-      }
-    });
-
-    onAuthStateChanged(auth, async user => {
-      currentUser = user;
-      hasPaidAccess = false;
-
-      if (!user) {
-        showStatus("Please create an account or sign in.");
-        $("accessStatus").textContent = "Sign in to check your reading access.";
-        return;
-      }
-
-      $("readerName").value = user.displayName || $("readerName").value;
-      $("readerEmail").value = user.email || "";
-      showStatus("You are signed in as " + user.email + ".", true);
-
-      try {
-        const userDocument = await getDoc(doc(db, "users", user.uid));
-        hasPaidAccess = userDocument.exists() && userDocument.data().paid === true;
-
-        $("accessStatus").textContent = hasPaidAccess
-          ? "Your account has verified paid access."
-          : "Your account is active. Full-book access will appear after secure payment verification.";
-      } catch (error) {
-        $("accessStatus").textContent = "Your account is signed in, but paid access could not be checked.";
-      }
-    });
-
-  } catch (error) {
-    showStatus("Firebase could not start. Check firebase-config.js and your Firebase settings.");
-    console.error(error);
-  }
 </script>
 </body>
 </html>
