@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jorom Books | The Diary of an Awkward Kid</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f2f6f3;
+  color:#17251d;
+}
+header{
+  background:#126b43;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+header h1{margin:0}
+.container{
+  max-width:850px;
+  margin:auto;
+  padding:18px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin:15px 0;
+  border-radius:12px;
+  box-shadow:0 2px 8px #0001;
+}
+.cover{
+  width:190px;
+  max-width:80%;
+  display:block;
+  margin:15px auto;
+  border-radius:8px;
+}
+button{
+  border:0;
+  padding:13px 18px;
+  border-radius:7px;
+  background:#126b43;
+  color:white;
+  font-size:16px;
+  margin:5px 3px;
+  cursor:pointer;
+}
+button.secondary{background:#245d9b}
+button:disabled{background:#999}
+input{
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #bbb;
+  border-radius:7px;
+  font-size:16px;
+}
+#reader{display:none;text-align:center}
+#pageImage{
+  width:100%;
+  max-width:650px;
+  height:auto;
+  border:1px solid #ddd;
+  background:white;
+}
+#status{
+  padding:12px;
+  background:#e8f4ec;
+  border-radius:7px;
+  margin:10px 0;
+  color:#145b37;
+}
+.small{font-size:13px;color:#666}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>JOROM BOOKS</h1>
+  <p>Read • Learn • Enjoy</p>
+</header>
+
+<div class="container">
+
+<section class="card" id="home">
+  <h2>The Diary of an Awkward Kid</h2>
+  <p><strong>Author:</strong> Jorom Ongaga</p>
+
+  <img src="cover.jpg" class="cover"
+       alt="The Diary of an Awkward Kid book cover"
+       onerror="this.style.display='none'">
+
+  <p>Enjoy the first 10 pages of this book free.</p>
+  <button id="startButton">START READING FREE</button>
+</section>
+
+<section class="card" id="account">
+  <h2>Reader Account</h2>
+  <p>Create an account or sign in to continue reading.</p>
+
+  <div id="status">Checking account status...</div>
+
+  <input id="email" type="email"
+         placeholder="Enter your email address">
+
+  <input id="password" type="password"
+         placeholder="Enter your password">
+
+  <button id="createButton">Create Account</button>
+  <button id="loginButton" class="secondary">Sign In</button>
+  <button id="logoutButton" style="display:none">Sign Out</button>
+
+  <p class="small">
+    Use the same email and password whenever you return to Jorom Books.
+  </p>
+</section>
+
+<section class="card" id="reader">
+  <h2>The Diary of an Awkward Kid</h2>
+  <p id="pageNumber">Page 1 of 10 free pages</p>
+
+  <img id="pageImage" src="" alt="Book page">
+
+  <p id="imageMessage" class="small"></p>
+
+  <div>
+    <button id="previousButton" class="secondary">Previous</button>
+    <button id="nextButton">Next</button>
+  </div>
+
+  <button id="backButton" class="secondary">Back to Home</button>
+</section>
+
+<section class="card">
+  <h3>Continue the book</h3>
+  <p>Pages 1–10 are the free preview.</p>
+  <p>The remaining pages are planned for a one-time payment of KSh 100.</p>
+  <p class="small">
+    Online payment and access to the remaining pages are not yet connected.
+  </p>
+</section>
+
+</div>
+
+<footer>
+  <p>© Jorom Books</p>
+  <p>The Diary of an Awkward Kid — Jorom Ongaga</p>
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import { firebaseConfig }
+from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const statusBox = document.getElementById("status");
+const reader = document.getElementById("reader");
+const account = document.getElementById("account");
+const home = document.getElementById("home");
+
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+const createButton = document.getElementById("createButton");
+const loginButton = document.getElementById("loginButton");
+const logoutButton = document.getElementById("logoutButton");
+
+let currentUser = null;
+let currentPage = 1;
+let pendingReadPage = null;
+
+await setPersistence(auth, browserLocalPersistence);
+
+function showMessage(message){
+  statusBox.textContent = message;
+}
+
+function openReader(page){
+  if(!currentUser){
+    pendingReadPage = page;
+    reader.style.display = "none";
+    account.scrollIntoView({behavior:"smooth"});
+    showMessage("Please sign in. Your reading page will open automatically after sign-in.");
+    return;
+  }
+
+  currentPage = Math.max(1, Math.min(10, page));
+
+  home.style.display = "none";
+  account.style.display = "none";
+  reader.style.display = "block";
+
+  displayPage();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function displayPage(){
+  const image = document.getElementById("pageImage");
+  const message = document.getElementById("imageMessage");
+
+  const fileName = "page-" +
+    String(currentPage).padStart(3,"0") + ".jpg";
+
+  image.style.display = "block";
+  message.textContent = "Loading page...";
+
+  image.src = fileName;
+
+  image.onerror = function(){
+    image.style.display = "none";
+    message.textContent =
+      "This page image is not available yet. Please check that " +
+      fileName + " exists in the repository.";
+  };
+
+  image.onload = function(){
+    message.textContent = "";
+  };
+
+  document.getElementById("pageNumber").textContent =
+    "Page " + currentPage + " of 10 free pages";
+
+  document.getElementById("previousButton").disabled =
+    currentPage === 1;
+
+  document.getElementById("nextButton").disabled =
+    currentPage === 10;
+}
+
+document.getElementById("startButton").addEventListener("click",()=>{
+  openReader(1);
+});
+
+document.getElementById("nextButton").addEventListener("click",()=>{
+  if(currentPage < 10) openReader(currentPage + 1);
+});
+
+document.getElementById("previousButton").addEventListener("click",()=>{
+  if(currentPage > 1) openReader(currentPage - 1);
+});
+
+document.getElementById("backButton").addEventListener("click",()=>{
+  reader.style.display = "none";
+  home.style.display = "block";
+  account.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+createButton.addEventListener("click",async()=>{
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!email || !password){
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  try{
+    await createUserWithEmailAndPassword(auth,email,password);
+    showMessage("Account created successfully. Opening your book...");
+  }catch(error){
+    showMessage("Account error: " + error.message);
+  }
+});
+
+loginButton.addEventListener("click",async()=>{
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if(!email || !password){
+    showMessage("Please enter your email and password.");
+    return;
+  }
+
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+    showMessage("Signed in successfully. Opening your book...");
+  }catch(error){
+    showMessage("Sign-in error: " + error.message);
+  }
+});
+
+logoutButton.addEventListener("click",async()=>{
+  try{
+    await signOut(auth);
+    pendingReadPage = null;
+    reader.style.display = "none";
+    home.style.display = "block";
+    account.style.display = "block";
+    showMessage("You have signed out.");
+  }catch(error){
+    showMessage("Sign-out error: " + error.message);
+  }
+});
+
+/* IMPORTANT:
+   If the reader requested a page before signing in,
+   automatically open that page when Firebase confirms sign-in.
+*/
+
+onAuthStateChanged(auth,(user)=>{
+  currentUser = user;
+
+  if(user){
+    showMessage("You are signed in as " + user.email);
+    createButton.style.display = "none";
+    loginButton.style.display = "none";
+    logoutButton.style.display = "inline-block";
+
+    if(pendingReadPage !== null){
+      const pageToOpen = pendingReadPage;
+      pendingReadPage = null;
+      openReader(pageToOpen);
+    }
+  }else{
+    showMessage("Please create an account or sign in to read.");
+    createButton.style.display = "inline-block";
+    loginButton.style.display = "inline-block";
+    logoutButton.style.display = "none";
+  }
+});
+
+</script>
+</body>
+</html>
